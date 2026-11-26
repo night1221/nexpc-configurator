@@ -145,11 +145,21 @@ const modalTitle = document.getElementById('contact-modal-title');
 const modalText = document.getElementById('contact-modal-text');
 const submitLabel = submitBtn.textContent.trim();
 
-function showResult(ok) {
-  modalTitle.textContent = ok ? 'Заявку надіслано' : 'Не вдалося надіслати';
-  modalText.textContent = ok
-    ? 'Дякуємо! Ми отримали ваше питання і відповімо на вказаний email.'
-    : 'Сталася помилка з\'єднання. Перевірте інтернет і спробуйте ще раз.';
+const modalIcon = modal.querySelector('[aria-hidden="true"]');
+
+// status: 'ok' | 'activation' | 'error'
+function showResult(status) {
+  const texts = {
+    ok: ['Заявку надіслано', 'Дякуємо! Ми отримали ваше питання і відповімо на вказаний email.'],
+    activation: ['Форму ще не активовано', 'Власнику сайту надіслано лист для активації форми. Після активації повідомлення почнуть надходити.'],
+    error: ['Не вдалося надіслати', 'Сервіс тимчасово недоступний або немає з\'єднання. Спробуйте ще раз пізніше.'],
+  };
+  [modalTitle.textContent, modalText.textContent] = texts[status];
+  modalIcon.textContent = status === 'ok' ? '✓' : '!';
+  modalIcon.classList.toggle('text-[#22D3EE]', status === 'ok');
+  modalIcon.classList.toggle('bg-[#22D3EE]/15', status === 'ok');
+  modalIcon.classList.toggle('text-red-400', status !== 'ok');
+  modalIcon.classList.toggle('bg-red-500/15', status !== 'ok');
   openModal();
 }
 
@@ -183,7 +193,7 @@ form.addEventListener('submit', async (event) => {
   submitBtn.disabled = true;
   submitBtn.textContent = 'Надсилаємо…';
 
-  let ok = false;
+  let status = 'error';
   try {
     const response = await fetch(FORM_ENDPOINT, {
       method: 'POST',
@@ -191,20 +201,21 @@ form.addEventListener('submit', async (event) => {
       body: JSON.stringify(data),
     });
     const result = await response.json().catch(() => ({}));
-    ok = response.ok && String(result.success) === 'true';
+    if (response.ok && String(result.success) === 'true') status = 'ok';
+    else if (/activat/i.test(result.message || '')) status = 'activation';
   } catch (err) {
-    ok = false;
+    status = 'error';
   }
 
   submitBtn.textContent = submitLabel;
 
-  if (ok) {
+  if (status === 'ok') {
     // Поля очищуємо лише після успішного надсилання, щоб при помилці текст не загубився
     form.reset();
     touched.clear();
     Object.keys(validators).forEach((name) => clearState(form.elements[name]));
   }
-  showResult(ok);
+  showResult(status);
 });
 
 modalClose.addEventListener('click', closeModal);
