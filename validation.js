@@ -139,7 +139,21 @@ function closeModal() {
   (lastFocused || submitBtn).focus();
 }
 
-form.addEventListener('submit', (event) => {
+// Куди приходять заявки (сервіс FormSubmit пересилає їх на пошту)
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/liubomyr.matsekh.pp.2025@lpnu.ua';
+const modalTitle = document.getElementById('contact-modal-title');
+const modalText = document.getElementById('contact-modal-text');
+const submitLabel = submitBtn.textContent.trim();
+
+function showResult(ok) {
+  modalTitle.textContent = ok ? 'Заявку надіслано' : 'Не вдалося надіслати';
+  modalText.textContent = ok
+    ? 'Дякуємо! Ми отримали ваше питання і відповімо на вказаний email.'
+    : 'Сталася помилка з\'єднання. Перевірте інтернет і спробуйте ще раз.';
+  openModal();
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (submitBtn.disabled) return;
 
@@ -155,11 +169,42 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
+  const data = {
+    name: form.elements.name.value.trim(),
+    email: form.elements.email.value.trim(),
+    phone: normalizePhone(form.elements.phone.value.trim()),
+    message: form.elements.message.value.trim(),
+    _subject: 'NexPC: нове питання з сайту',
+    _replyto: form.elements.email.value.trim(),
+    _template: 'table',
+    _captcha: 'false',
+  };
+
   submitBtn.disabled = true;
-  form.reset();
-  touched.clear();
-  Object.keys(validators).forEach((name) => clearState(form.elements[name]));
-  openModal();
+  submitBtn.textContent = 'Надсилаємо…';
+
+  let ok = false;
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json().catch(() => ({}));
+    ok = response.ok && String(result.success) === 'true';
+  } catch (err) {
+    ok = false;
+  }
+
+  submitBtn.textContent = submitLabel;
+
+  if (ok) {
+    // Поля очищуємо лише після успішного надсилання, щоб при помилці текст не загубився
+    form.reset();
+    touched.clear();
+    Object.keys(validators).forEach((name) => clearState(form.elements[name]));
+  }
+  showResult(ok);
 });
 
 modalClose.addEventListener('click', closeModal);
