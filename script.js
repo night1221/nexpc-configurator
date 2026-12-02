@@ -6,8 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (menuBtn) {
         menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            menuIcon.textContent = mobileMenu.classList.contains('hidden') ? '≡' : 'X';
+            const isOpen = mobileMenu.classList.toggle('hidden') === false;
+            menuIcon.textContent = isOpen ? '✕' : '☰';
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
         });
     }
 });

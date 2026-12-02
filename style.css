@@ -1,5 +1,4 @@
-/* Підключення шрифтів Inter та Space Grotesk */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+/* Шрифти Inter та Space Grotesk підключено через <link> у head (без @import) */
 
 /* Колірні дизайн-токени NexPC */
 :root {
@@ -26,7 +25,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Приховування стандартного ползунка для каруселей */
+/* Приховування стандартного повзунка для каруселей */
 .scrollbar-none::-webkit-scrollbar {
     display: none;
 }
@@ -251,6 +250,9 @@ body.modal-open {
   --swiper-theme-color: #2F6BFF;
   --swiper-pagination-bullet-inactive-color: #F5F7FA;
   --swiper-pagination-bullet-inactive-opacity: 0.3;
+  /* Крапки 12 px з відступом 6 px: центри на відстані 24 px (вимога до розміру зони дотику) */
+  --swiper-pagination-bullet-size: 12px;
+  --swiper-pagination-bullet-horizontal-gap: 6px;
   padding-bottom: 3rem;
 }
 

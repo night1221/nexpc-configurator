@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nexpc-configurator.vercel.app/sitemap.xml
