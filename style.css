@@ -301,3 +301,9 @@ body.modal-open {
 
 /* Курсор у Typed.js у фірмовому кольорі */
 .typed-cursor { color: #22D3EE; }
+
+/* Fancybox поверх віджета підтримки (у нього z-index 9999) */
+.fancybox__container {
+  --fancybox-zIndex: 10050;
+  z-index: 10050;
+}
