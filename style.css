@@ -245,3 +245,59 @@ input[type="number"] {
 body.modal-open {
     overflow: hidden;
 }
+
+/* ===== ЛР №10: Swiper і Fancybox ===== */
+.reviews-swiper {
+  --swiper-theme-color: #2F6BFF;
+  --swiper-pagination-bullet-inactive-color: #F5F7FA;
+  --swiper-pagination-bullet-inactive-opacity: 0.3;
+  padding-bottom: 3rem;
+}
+
+/* Картки однакової висоти */
+.reviews-swiper .swiper-slide {
+  height: auto;
+}
+
+/* Поки Swiper не ініціалізувався, показуємо картки в ряд, а не стовпчиком (захист від FOUC) */
+.reviews-swiper:not(.swiper-initialized) .swiper-wrapper {
+  display: flex;
+  gap: 30px;
+  overflow: hidden;
+}
+.reviews-swiper:not(.swiper-initialized) .swiper-slide {
+  flex: 0 0 100%;
+}
+@media (min-width: 768px) {
+  .reviews-swiper:not(.swiper-initialized) .swiper-slide { flex-basis: calc((100% - 30px) / 2); }
+}
+@media (min-width: 1024px) {
+  .reviews-swiper:not(.swiper-initialized) .swiper-slide { flex-basis: calc((100% - 60px) / 3); }
+}
+
+/* Стрілки винесено за межі карток */
+#reviews .reviews-prev,
+#reviews .reviews-next {
+  --swiper-navigation-size: 18px;
+  width: 44px;
+  height: 44px;
+  margin-top: -44px;
+  border-radius: 9999px;
+  background: #111827;
+  border: 1px solid rgba(47, 107, 255, 0.4);
+  color: #F5F7FA;
+  transition: background-color 0.3s;
+}
+#reviews .reviews-prev { left: -22px; }
+#reviews .reviews-next { right: -22px; }
+#reviews .reviews-prev:hover,
+#reviews .reviews-next:hover { background: #2F6BFF; }
+
+/* На телефоні стрілки закривали б текст, тому лишаються свайп і крапки */
+@media (max-width: 767px) {
+  #reviews .reviews-prev,
+  #reviews .reviews-next { display: none; }
+}
+
+/* Курсор у Typed.js у фірмовому кольорі */
+.typed-cursor { color: #22D3EE; }

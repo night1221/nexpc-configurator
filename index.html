@@ -7,6 +7,9 @@
     <link rel="icon" type="image/svg+xml" href="images/samui_krytui_logo.svg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CSS плагінів (ЛР №10): у head, щоб не було FOUC -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
     <!-- Зовнішній CSS файл -->
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -57,6 +60,9 @@
                 <h1 class="text-4xl md:text-5xl font-bold font-heading text-[#F5F7FA] leading-tight mb-4">
                     Збери ПК своєї мрії
                 </h1>
+                <p class="text-xl md:text-2xl font-semibold font-heading text-[#22D3EE] mb-4 min-h-[2em]" aria-live="off">
+                    <span id="typed-text">Для ігор у 4K без лагів</span>
+                </p>
                 <p class="text-[#F5F7FA]/70 text-lg mb-8">
                     Обирай комплектуючі, перевіряй сумісність і замовляй бездоганну збірку. Ми подбаємо про унікальність твого замовлення.
                 </p>
@@ -308,56 +314,115 @@
             </div>
         </section>
 
-        <!-- Відгуки клієнтів -->
-        <section id="reviews">
+        <!-- Відгуки клієнтів: слайдер Swiper.js (ЛР №10) -->
+        <section id="reviews" class="scroll-mt-24">
             <h2 class="text-2xl font-bold font-heading text-[#F5F7FA] mb-6">Відгуки клієнтів</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#2F6BFF]/10 flex flex-col justify-between">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-full bg-[#2F6BFF]/20 flex items-center justify-center text-[#2F6BFF] font-bold text-sm">
-                            МВ
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-[#F5F7FA] text-base">Максим В.</h4>
-                            <span class="text-xs text-[#22D3EE]">Перевірена покупка</span>
-                        </div>
+            <div class="relative">
+                <div class="swiper reviews-swiper">
+                    <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <article class="h-full bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-colors duration-300 flex flex-col">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#2F6BFF]/20 flex items-center justify-center text-[#2F6BFF] font-bold text-sm">МВ</div>
+                                <div>
+                                    <h4 class="font-bold text-[#F5F7FA] text-base">Максим В.</h4>
+                                    <span class="text-xs text-[#22D3EE]">NexPC Gamer</span>
+                                </div>
+                            </div>
+                            <div class="text-lg leading-none mb-3" role="img" aria-label="Оцінка 5 з 5"><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span></div>
+                            <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">Чудовий ПК, все літає. Доставили швидко, упаковка надійна. Рекомендую!</p>
+                        </article>
                     </div>
-                    <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">
-                        Чудовий ПК, все літає. Доставили швидко, упаковка надійна. Рекомендую!
-                    </p>
-                </div>
-
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#2F6BFF]/10 flex flex-col justify-between">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-full bg-[#7C3AED]/20 flex items-center justify-center text-[#7C3AED] font-bold text-sm">
-                            ОД
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-[#F5F7FA] text-base">Олег Д.</h4>
-                            <span class="text-xs text-[#22D3EE]">Перевірена покупка</span>
-                        </div>
+                    <div class="swiper-slide">
+                        <article class="h-full bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-colors duration-300 flex flex-col">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#7C3AED]/20 flex items-center justify-center text-[#7C3AED] font-bold text-sm">ОД</div>
+                                <div>
+                                    <h4 class="font-bold text-[#F5F7FA] text-base">Олег Д.</h4>
+                                    <span class="text-xs text-[#22D3EE]">Власна збірка</span>
+                                </div>
+                            </div>
+                            <div class="text-lg leading-none mb-3" role="img" aria-label="Оцінка 5 з 5"><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span></div>
+                            <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">Збирав сам через конфігуратор, дуже зручно, що одразу показує сумісність.</p>
+                        </article>
                     </div>
-                    <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">
-                        Збирав сам через конфігуратор, дуже зручно, що одразу показує сумісність.
-                    </p>
-                </div>
-
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#2F6BFF]/10 flex flex-col justify-between">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-full bg-[#22D3EE]/20 flex items-center justify-center text-[#22D3EE] font-bold text-sm">
-                            АП
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-[#F5F7FA] text-base">Андрій П.</h4>
-                            <span class="text-xs text-[#22D3EE]">Перевірена покупка</span>
-                        </div>
+                    <div class="swiper-slide">
+                        <article class="h-full bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-colors duration-300 flex flex-col">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#22D3EE]/20 flex items-center justify-center text-[#22D3EE] font-bold text-sm">АП</div>
+                                <div>
+                                    <h4 class="font-bold text-[#F5F7FA] text-base">Андрій П.</h4>
+                                    <span class="text-xs text-[#22D3EE]">NexPC Start</span>
+                                </div>
+                            </div>
+                            <div class="text-lg leading-none mb-3" role="img" aria-label="Оцінка 5 з 5"><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span></div>
+                            <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">Купував готовий Start, для моїх задач вистачає з головою. Дякую.</p>
+                        </article>
                     </div>
-                    <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">
-                        Купував готовий Start, для моїх задач вистачає з головою. Дякую.
-                    </p>
+                    <div class="swiper-slide">
+                        <article class="h-full bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-colors duration-300 flex flex-col">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#2F6BFF]/20 flex items-center justify-center text-[#2F6BFF] font-bold text-sm">ІК</div>
+                                <div>
+                                    <h4 class="font-bold text-[#F5F7FA] text-base">Ірина К.</h4>
+                                    <span class="text-xs text-[#22D3EE]">NexPC Pro</span>
+                                </div>
+                            </div>
+                            <div class="text-lg leading-none mb-3" role="img" aria-label="Оцінка 5 з 5"><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span></div>
+                            <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">Брала ПК для монтажу відео. Рендер у Premiere став удвічі швидшим, корпус тихий навіть під навантаженням.</p>
+                        </article>
+                    </div>
+                    <div class="swiper-slide">
+                        <article class="h-full bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-colors duration-300 flex flex-col">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#7C3AED]/20 flex items-center justify-center text-[#7C3AED] font-bold text-sm">ТС</div>
+                                <div>
+                                    <h4 class="font-bold text-[#F5F7FA] text-base">Тарас С.</h4>
+                                    <span class="text-xs text-[#22D3EE]">Консультація</span>
+                                </div>
+                            </div>
+                            <div class="text-lg leading-none mb-3" role="img" aria-label="Оцінка 4 з 5"><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-white/20">★</span></div>
+                            <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">Менеджер допоміг вкластися в бюджет і підказав, на чому можна зекономити без втрати FPS.</p>
+                        </article>
+                    </div>
+                    <div class="swiper-slide">
+                        <article class="h-full bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-[#2F6BFF]/50 hover:bg-white/10 transition-colors duration-300 flex flex-col">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-[#22D3EE]/20 flex items-center justify-center text-[#22D3EE] font-bold text-sm">ДМ</div>
+                                <div>
+                                    <h4 class="font-bold text-[#F5F7FA] text-base">Дмитро М.</h4>
+                                    <span class="text-xs text-[#22D3EE]">Апгрейд</span>
+                                </div>
+                            </div>
+                            <div class="text-lg leading-none mb-3" role="img" aria-label="Оцінка 5 з 5"><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span><span class="text-[#FBBF24]">★</span></div>
+                            <p class="text-sm text-[#F5F7FA]/70 leading-relaxed flex-grow">Замовив апгрейд відеокарти й блока живлення, все встановили за день і перевірили під стрес-тестом.</p>
+                        </article>
+                    </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
+                <div class="swiper-button-prev reviews-prev" aria-label="Попередній відгук"></div>
+                <div class="swiper-button-next reviews-next" aria-label="Наступний відгук"></div>
+            </div>
+        </section>
 
+        <!-- Галерея збірок: Fancybox (ЛР №10) -->
+        <section id="gallery" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold font-heading text-[#F5F7FA] mb-2">Галерея наших збірок</h2>
+            <p class="text-[#F5F7FA]/60 mb-6">Натисніть на фото, щоб відкрити його на весь екран і роздивитися деталі.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="images/start.jpg" data-fancybox="nexpc-gallery" data-caption="NexPC Start — Ryzen 5 5600, RTX 4060" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                    <img src="images/start.jpg" alt="NexPC Start — Ryzen 5 5600, RTX 4060" loading="lazy" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                </a>
+                <a href="images/gamer.jpg" data-fancybox="nexpc-gallery" data-caption="NexPC Gamer — Ryzen 5 7500F, RTX 4060 Ti" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                    <img src="images/gamer.jpg" alt="NexPC Gamer — Ryzen 5 7500F, RTX 4060 Ti" loading="lazy" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                </a>
+                <a href="images/pro.jpg" data-fancybox="nexpc-gallery" data-caption="NexPC Pro — Ryzen 7 7800X3D, RTX 4070 Ti SUPER" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                    <img src="images/pro.jpg" alt="NexPC Pro — Ryzen 7 7800X3D, RTX 4070 Ti SUPER" loading="lazy" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                </a>
+                <a href="images/hero-main-pc.jpg" data-fancybox="nexpc-gallery" data-caption="Збірка з RGB-підсвіткою в корпусі з панорамним склом" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                    <img src="images/hero-main-pc.jpg" alt="Збірка з RGB-підсвіткою в корпусі з панорамним склом" loading="lazy" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                </a>
             </div>
         </section>
 
@@ -577,5 +642,10 @@
     <script src="cart.js"></script>
     <script src="configurator.js"></script>
     <script src="validation.js"></script>
+    <!-- JS плагінів (ЛР №10) з CDN jsDelivr, потім ініціалізація -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="plugins.js"></script>
 </body>
 </html>
