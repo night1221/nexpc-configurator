@@ -314,6 +314,56 @@
             </div>
         </section>
 
+        <!-- Калькулятор оптового замовлення: інтерактивний віджет (ЛР №11) -->
+        <section id="bulk-calc" aria-labelledby="bulk-title" class="scroll-mt-24">
+            <h2 id="bulk-title" class="text-2xl font-bold font-heading text-[#F5F7FA] mb-2">Калькулятор замовлення для офісу чи клубу</h2>
+            <p class="text-[#F5F7FA]/60 mb-6">Порахуйте вартість кількох готових збірок з послугами. Від 5 ПК — знижка 5%, від 10 ПК — 10%.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white/5 border border-white/5 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="calc-field">
+                        <label for="pc-count" class="block text-sm font-semibold mb-2">Кількість ПК</label>
+                        <input id="pc-count" name="pc-count" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required
+                               aria-describedby="pc-count-hint error-pc-count" aria-invalid="false"
+                               class="w-full rounded-xl bg-[#0B0F1A] border border-white/10 px-4 py-3 text-[#F5F7FA] hover:border-white/30 focus:outline-none focus:border-[#2F6BFF] focus:ring-2 focus:ring-[#2F6BFF]/40 transition-colors">
+                        <p id="pc-count-hint" class="mt-1.5 text-xs text-[#F5F7FA]/40">Ціле число від 1 до 50</p>
+                        <p id="error-pc-count" class="hidden mt-1.5 text-sm text-red-400" aria-live="polite"></p>
+                    </div>
+                    <div>
+                        <label for="build-type" class="block text-sm font-semibold mb-2">Збірка</label>
+                        <select id="build-type" name="build-type"
+                                class="w-full rounded-xl bg-[#0B0F1A] border border-white/10 px-4 py-3 text-[#F5F7FA] hover:border-white/30 focus:outline-none focus:border-[#2F6BFF] focus:ring-2 focus:ring-[#2F6BFF]/40 transition-colors">
+                            <option value="start">NexPC Start — 28 300 ₴</option>
+                            <option value="gamer" selected>NexPC Gamer — 56 500 ₴</option>
+                            <option value="pro">NexPC Pro — 92 800 ₴</option>
+                        </select>
+                    </div>
+                    <fieldset class="md:col-span-2">
+                        <legend class="text-sm font-semibold mb-3">Додаткові послуги</legend>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label for="win-opt" class="flex items-start gap-3 rounded-xl border border-white/10 hover:border-[#2F6BFF]/50 p-4 cursor-pointer transition-colors">
+                                <input id="win-opt" type="checkbox" class="mt-0.5 w-5 h-5 accent-[#2F6BFF]">
+                                <span class="text-sm"><span class="block font-semibold">Windows 11 Pro</span><span class="text-[#F5F7FA]/50">+4 200 ₴ за ПК</span></span>
+                            </label>
+                            <label for="warranty-opt" class="flex items-start gap-3 rounded-xl border border-white/10 hover:border-[#2F6BFF]/50 p-4 cursor-pointer transition-colors">
+                                <input id="warranty-opt" type="checkbox" class="mt-0.5 w-5 h-5 accent-[#2F6BFF]">
+                                <span class="text-sm"><span class="block font-semibold">Гарантія 3 роки</span><span class="text-[#F5F7FA]/50">+7% від ціни збірки</span></span>
+                            </label>
+                            <label for="delivery-opt" class="flex items-start gap-3 rounded-xl border border-white/10 hover:border-[#2F6BFF]/50 p-4 cursor-pointer transition-colors">
+                                <input id="delivery-opt" type="checkbox" class="mt-0.5 w-5 h-5 accent-[#2F6BFF]">
+                                <span class="text-sm"><span class="block font-semibold">Доставка й підключення</span><span class="text-[#F5F7FA]/50">+600 ₴ за ПК</span></span>
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+                <aside class="bg-[#131B2E] border border-white/10 rounded-2xl p-6 flex flex-col justify-center min-w-0" aria-live="polite">
+                    <span class="text-sm text-[#F5F7FA]/60 mb-1">Разом до сплати</span>
+                    <output id="total-price" for="pc-count build-type win-opt warranty-opt delivery-opt" class="block text-3xl md:text-4xl font-extrabold text-[#2F6BFF] tracking-tight break-words">0 ₴</output>
+                    <p id="per-pc" class="mt-3 text-sm text-[#F5F7FA]/70"></p>
+                    <p id="discount-info" class="mt-1 text-sm text-[#22D3EE]"></p>
+                </aside>
+            </div>
+        </section>
+
         <!-- Відгуки клієнтів: слайдер Swiper.js (ЛР №10) -->
         <section id="reviews" class="scroll-mt-24">
             <h2 class="text-2xl font-bold font-heading text-[#F5F7FA] mb-6">Відгуки клієнтів</h2>
@@ -642,6 +692,7 @@
     <script src="cart.js"></script>
     <script src="configurator.js"></script>
     <script src="validation.js"></script>
+    <script src="js/widget.js"></script>
     <!-- JS плагінів (ЛР №10) з CDN jsDelivr, потім ініціалізація -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
