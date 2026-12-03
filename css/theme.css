@@ -1,0 +1,114 @@
+/* ===== Перемикач теми: у темній темі видно сонце, у світлій — місяць ===== */
+.theme-icon-moon { display: none; }
+[data-theme="light"] .theme-icon-sun { display: none; }
+[data-theme="light"] .theme-icon-moon { display: block; }
+
+/* Плавна зміна кольорів лише в момент перемикання теми */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease !important;
+}
+
+/* ===== Плавна поява елементів (класи додає js/effects.js) ===== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.js .img-fade {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.js .img-fade.is-loaded { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .img-fade { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== Світла тема =====
+   Сайт зверстано темними класами Tailwind, тому світла тема перевизначає саме їх
+   для html[data-theme="light"]. Акцентні кольори бренду (#2F6BFF, #7C3AED) не змінюються. */
+[data-theme="light"] { color-scheme: light; }
+
+/* Фони */
+[data-theme="light"] .bg-\[\#0B0F1A\] { background-color: #F3F6FB; }
+[data-theme="light"] .bg-\[\#0B0F1A\]\/95 { background-color: rgb(255 255 255 / 0.92); }
+[data-theme="light"] footer.bg-\[\#0B0F1A\] { background-color: #E8EDF5; }
+[data-theme="light"] .bg-\[\#131B2E\],
+[data-theme="light"] .bg-\[\#131B2E\]\/90,
+[data-theme="light"] .bg-\[\#111827\],
+[data-theme="light"] .bg-\[\#1E293B\],
+[data-theme="light"] .bg-white\/5 { background-color: #FFFFFF; }
+[data-theme="light"] .bg-white\/5 .bg-white\/5,
+[data-theme="light"] .bg-white\/10 { background-color: rgb(15 23 42 / 0.06); }
+[data-theme="light"] .hover\:bg-white\/5:hover { background-color: rgb(15 23 42 / 0.05); }
+[data-theme="light"] .hover\:bg-white\/10:hover { background-color: rgb(15 23 42 / 0.04); }
+
+/* Рамки */
+[data-theme="light"] .border-white\/5 { border-color: rgb(15 23 42 / 0.08); }
+[data-theme="light"] .border-white\/10 { border-color: rgb(15 23 42 / 0.12); }
+[data-theme="light"] .border-white\/15 { border-color: rgb(15 23 42 / 0.18); }
+[data-theme="light"] .hover\:border-white\/30:hover { border-color: rgb(15 23 42 / 0.3); }
+
+/* Текст */
+[data-theme="light"] .text-\[\#F5F7FA\] { color: #0F172A; }
+[data-theme="light"] .text-\[\#F5F7FA\]\/80 { color: rgb(15 23 42 / 0.82); }
+[data-theme="light"] .text-\[\#F5F7FA\]\/70 { color: rgb(15 23 42 / 0.75); }
+[data-theme="light"] .text-\[\#F5F7FA\]\/60 { color: rgb(15 23 42 / 0.68); }
+[data-theme="light"] .text-\[\#F5F7FA\]\/50 { color: rgb(15 23 42 / 0.64); }
+[data-theme="light"] .text-white\/20 { color: rgb(15 23 42 / 0.2); }
+[data-theme="light"] .text-\[\#22D3EE\],
+[data-theme="light"] .hover\:text-\[\#22D3EE\]:hover { color: #0E7490; }
+[data-theme="light"] .text-\[\#22C55E\] { color: #15803D; }
+[data-theme="light"] .text-\[\#F87171\],
+[data-theme="light"] .text-red-400 { color: #DC2626; }
+[data-theme="light"] .text-\[\#FBBF24\] { color: #F59E0B; }
+[data-theme="light"] .text-\[\#2F6BFF\] { color: #2A62F0; }
+
+/* М'які тіні замість темних підкладок */
+[data-theme="light"] .bg-white\/5.rounded-2xl,
+[data-theme="light"] .bg-white\/5.rounded-xl,
+[data-theme="light"] aside.bg-\[\#131B2E\] { box-shadow: 0 1px 3px rgb(15 23 42 / 0.06), 0 6px 20px rgb(15 23 42 / 0.05); }
+
+/* Компоненти зі style.css */
+[data-theme="light"] .support-card { background: #FFFFFF; box-shadow: 0 20px 40px rgb(15 23 42 / 0.15); }
+[data-theme="light"] .support-form label,
+[data-theme="light"] .support-socials span { color: rgb(15 23 42 / 0.65); }
+[data-theme="light"] .support-form input,
+[data-theme="light"] .support-form textarea { color: #0F172A; background: #F3F6FB; border-color: rgb(15 23 42 / 0.15); }
+[data-theme="light"] .support-form input::placeholder,
+[data-theme="light"] .support-form textarea::placeholder { color: rgb(15 23 42 / 0.4); }
+[data-theme="light"] .support-socials { border-top-color: rgb(15 23 42 / 0.1); }
+[data-theme="light"] .reviews-swiper { --swiper-pagination-bullet-inactive-color: #0F172A; }
+[data-theme="light"] #reviews .reviews-prev,
+[data-theme="light"] #reviews .reviews-next { background: #FFFFFF; color: #0F172A; box-shadow: 0 4px 14px rgb(15 23 42 / 0.12); }
+[data-theme="light"] #reviews .reviews-prev:hover,
+[data-theme="light"] #reviews .reviews-next:hover { background: #2F6BFF; color: #FFFFFF; }
+
+/* Кошик (стилі додає cart.js) */
+[data-theme="light"] .nx-cart { background: #FFFFFF; color: #0F172A; box-shadow: -20px 0 50px rgb(15 23 42 / 0.2); }
+[data-theme="light"] .nx-head,
+[data-theme="light"] .nx-item { border-bottom-color: rgb(15 23 42 / 0.08); }
+[data-theme="light"] .nx-head h3 span,
+[data-theme="light"] .nx-details,
+[data-theme="light"] .nx-total span,
+[data-theme="light"] .nx-form p,
+[data-theme="light"] .nx-done p,
+[data-theme="light"] .nx-empty { color: rgb(15 23 42 / 0.65); }
+[data-theme="light"] .nx-form label { color: rgb(15 23 42 / 0.75); }
+[data-theme="light"] .nx-close,
+[data-theme="light"] .nx-qty { background: rgb(15 23 42 / 0.06); color: #0F172A; }
+[data-theme="light"] .nx-qty button { color: #0F172A; }
+[data-theme="light"] .nx-img { background: rgb(15 23 42 / 0.05); }
+[data-theme="light"] .nx-remove,
+[data-theme="light"] .nx-link { color: rgb(15 23 42 / 0.5); }
+[data-theme="light"] .nx-cat,
+[data-theme="light"] .nx-toast b { color: #0E7490; }
+[data-theme="light"] .nx-foot { background: #F3F6FB; border-top-color: rgb(15 23 42 / 0.08); }
+[data-theme="light"] .nx-form input { background: #F3F6FB; border-color: rgb(15 23 42 / 0.15); color: #0F172A; }
+[data-theme="light"] .nx-toast { background: #FFFFFF; color: #0F172A; box-shadow: 0 10px 30px rgb(15 23 42 / 0.2); }
