@@ -246,7 +246,8 @@ body.modal-open {
 }
 
 /* ===== ЛР №10: Swiper і Fancybox ===== */
-.reviews-swiper {
+.reviews-swiper,
+.gallery-swiper {
   --swiper-theme-color: #2F6BFF;
   --swiper-pagination-bullet-inactive-color: #F5F7FA;
   --swiper-pagination-bullet-inactive-opacity: 0.3;
@@ -279,7 +280,9 @@ body.modal-open {
 
 /* Стрілки винесено за межі карток */
 #reviews .reviews-prev,
-#reviews .reviews-next {
+#reviews .reviews-next,
+#gallery .gallery-prev,
+#gallery .gallery-next {
   --swiper-navigation-size: 18px;
   width: 44px;
   height: 44px;
@@ -290,15 +293,35 @@ body.modal-open {
   color: #F5F7FA;
   transition: background-color 0.3s;
 }
-#reviews .reviews-prev { left: -22px; }
-#reviews .reviews-next { right: -22px; }
+#reviews .reviews-prev,
+#gallery .gallery-prev { left: -22px; }
+#reviews .reviews-next,
+#gallery .gallery-next { right: -22px; }
 #reviews .reviews-prev:hover,
-#reviews .reviews-next:hover { background: #2F6BFF; }
+#reviews .reviews-next:hover,
+#gallery .gallery-prev:hover,
+#gallery .gallery-next:hover { background: #2F6BFF; }
 
 /* На телефоні стрілки закривали б текст, тому лишаються свайп і крапки */
 @media (max-width: 767px) {
   #reviews .reviews-prev,
-  #reviews .reviews-next { display: none; }
+  #reviews .reviews-next,
+  #gallery .gallery-prev,
+  #gallery .gallery-next { display: none; }
+}
+
+/* Галерея: один рядок фото, що перемикається */
+.gallery-swiper:not(.swiper-initialized) .swiper-wrapper {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+}
+.gallery-swiper:not(.swiper-initialized) .swiper-slide { flex: 0 0 85%; }
+@media (min-width: 640px) {
+  .gallery-swiper:not(.swiper-initialized) .swiper-slide { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (min-width: 1024px) {
+  .gallery-swiper:not(.swiper-initialized) .swiper-slide { flex-basis: calc((100% - 32px) / 3); }
 }
 
 /* Курсор у Typed.js у фірмовому кольорі */

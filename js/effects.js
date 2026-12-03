@@ -49,7 +49,7 @@
 
   // Секції та картки виїжджають знизу, коли потрапляють в область видимості
   const targets = document.querySelectorAll(
-    'main > section:not(.hero), #gallery a, #prebuilt .grid > div, #catalog-categories a, .features > div'
+    'main > section:not(.hero), #prebuilt .grid > div, #catalog-categories a, .features > div'
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

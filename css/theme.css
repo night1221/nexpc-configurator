@@ -84,11 +84,16 @@
 [data-theme="light"] .support-form input::placeholder,
 [data-theme="light"] .support-form textarea::placeholder { color: rgb(15 23 42 / 0.4); }
 [data-theme="light"] .support-socials { border-top-color: rgb(15 23 42 / 0.1); }
-[data-theme="light"] .reviews-swiper { --swiper-pagination-bullet-inactive-color: #0F172A; }
+[data-theme="light"] .reviews-swiper,
+[data-theme="light"] .gallery-swiper { --swiper-pagination-bullet-inactive-color: #0F172A; }
 [data-theme="light"] #reviews .reviews-prev,
-[data-theme="light"] #reviews .reviews-next { background: #FFFFFF; color: #0F172A; box-shadow: 0 4px 14px rgb(15 23 42 / 0.12); }
+[data-theme="light"] #reviews .reviews-next,
+[data-theme="light"] #gallery .gallery-prev,
+[data-theme="light"] #gallery .gallery-next { background: #FFFFFF; color: #0F172A; box-shadow: 0 4px 14px rgb(15 23 42 / 0.12); }
 [data-theme="light"] #reviews .reviews-prev:hover,
-[data-theme="light"] #reviews .reviews-next:hover { background: #2F6BFF; color: #FFFFFF; }
+[data-theme="light"] #reviews .reviews-next:hover,
+[data-theme="light"] #gallery .gallery-prev:hover,
+[data-theme="light"] #gallery .gallery-next:hover { background: #2F6BFF; color: #FFFFFF; }
 
 /* Кошик (стилі додає cart.js) */
 [data-theme="light"] .nx-cart { background: #FFFFFF; color: #0F172A; box-shadow: -20px 0 50px rgb(15 23 42 / 0.2); }

@@ -121,36 +121,61 @@
         <section id="gallery" class="scroll-mt-24">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
                 <h2 class="text-2xl font-bold font-heading text-[#F5F7FA]">Галерея наших збірок</h2>
-                <p class="text-sm text-[#F5F7FA]/60">Натисніть на фото, щоб відкрити його на весь екран</p>
+                <p class="text-sm text-[#F5F7FA]/60">Гортайте стрілками або свайпом, натисніть на фото, щоб відкрити його на весь екран</p>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <a href="images/start-lg.webp" data-fancybox="nexpc-gallery" data-caption="NexPC Start — Ryzen 5 5600, RTX 4060" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors col-span-2 sm:col-span-1">
-                    <img src="images/start-sm.webp" alt="NexPC Start — Ryzen 5 5600, RTX 4060" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/gamer-lg.webp" data-fancybox="nexpc-gallery" data-caption="NexPC Gamer — Ryzen 5 7500F, RTX 4060 Ti" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/gamer-sm.webp" alt="NexPC Gamer — Ryzen 5 7500F, RTX 4060 Ti" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/pro-lg.webp" data-fancybox="nexpc-gallery" data-caption="NexPC Pro — Ryzen 7 7800X3D, RTX 4070 Ti SUPER" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/pro-sm.webp" alt="NexPC Pro — Ryzen 7 7800X3D, RTX 4070 Ti SUPER" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/hero-main-pc-lg.webp" data-fancybox="nexpc-gallery" data-caption="Збірка з RGB-підсвіткою в корпусі з панорамним склом" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/hero-main-pc-sm.webp" alt="Збірка з RGB-підсвіткою в корпусі з панорамним склом" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/gallery-rgb-purple-lg.webp" data-fancybox="nexpc-gallery" data-caption="Фіолетова ARGB-підсвітка вентиляторів і СВО" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/gallery-rgb-purple-sm.webp" alt="Фіолетова ARGB-підсвітка вентиляторів і СВО" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/gallery-rgb-cyan-lg.webp" data-fancybox="nexpc-gallery" data-caption="Та сама збірка в блакитному режимі підсвітки" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/gallery-rgb-cyan-sm.webp" alt="Та сама збірка в блакитному режимі підсвітки" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/gallery-build-parts-lg.webp" data-fancybox="nexpc-gallery" data-caption="Розпакування комплектуючих перед збиранням" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/gallery-build-parts-sm.webp" alt="Розпакування комплектуючих перед збиранням" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/gallery-build-process-lg.webp" data-fancybox="nexpc-gallery" data-caption="Монтаж материнської плати та кабель-менеджмент" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/gallery-build-process-sm.webp" alt="Монтаж материнської плати та кабель-менеджмент" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
-                <a href="images/gallery-build-done-lg.webp" data-fancybox="nexpc-gallery" data-caption="Зібраний корпус перед тестуванням" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
-                    <img src="images/gallery-build-done-sm.webp" alt="Зібраний корпус перед тестуванням" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
-                </a>
+            <div class="relative">
+                <div class="swiper gallery-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                        <a href="images/start-lg.webp" data-fancybox="nexpc-gallery" data-caption="NexPC Start — Ryzen 5 5600, RTX 4060" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/start-sm.webp" alt="NexPC Start — Ryzen 5 5600, RTX 4060" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/gamer-lg.webp" data-fancybox="nexpc-gallery" data-caption="NexPC Gamer — Ryzen 5 7500F, RTX 4060 Ti" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/gamer-sm.webp" alt="NexPC Gamer — Ryzen 5 7500F, RTX 4060 Ti" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/pro-lg.webp" data-fancybox="nexpc-gallery" data-caption="NexPC Pro — Ryzen 7 7800X3D, RTX 4070 Ti SUPER" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/pro-sm.webp" alt="NexPC Pro — Ryzen 7 7800X3D, RTX 4070 Ti SUPER" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/hero-main-pc-lg.webp" data-fancybox="nexpc-gallery" data-caption="Збірка з RGB-підсвіткою в корпусі з панорамним склом" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/hero-main-pc-sm.webp" alt="Збірка з RGB-підсвіткою в корпусі з панорамним склом" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/gallery-rgb-purple-lg.webp" data-fancybox="nexpc-gallery" data-caption="Фіолетова ARGB-підсвітка вентиляторів і СВО" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/gallery-rgb-purple-sm.webp" alt="Фіолетова ARGB-підсвітка вентиляторів і СВО" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/gallery-rgb-cyan-lg.webp" data-fancybox="nexpc-gallery" data-caption="Та сама збірка в блакитному режимі підсвітки" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/gallery-rgb-cyan-sm.webp" alt="Та сама збірка в блакитному режимі підсвітки" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/gallery-build-parts-lg.webp" data-fancybox="nexpc-gallery" data-caption="Розпакування комплектуючих перед збиранням" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/gallery-build-parts-sm.webp" alt="Розпакування комплектуючих перед збиранням" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/gallery-build-process-lg.webp" data-fancybox="nexpc-gallery" data-caption="Монтаж материнської плати та кабель-менеджмент" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/gallery-build-process-sm.webp" alt="Монтаж материнської плати та кабель-менеджмент" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                        <div class="swiper-slide">
+                        <a href="images/gallery-build-done-lg.webp" data-fancybox="nexpc-gallery" data-caption="Зібраний корпус перед тестуванням" class="group block overflow-hidden rounded-2xl border border-white/5 hover:border-[#2F6BFF]/50 transition-colors">
+                            <img src="images/gallery-build-done-sm.webp" alt="Зібраний корпус перед тестуванням" width="600" height="450" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <div class="swiper-button-prev gallery-prev" aria-label="Попереднє фото"></div>
+                <div class="swiper-button-next gallery-next" aria-label="Наступне фото"></div>
             </div>
         </section>
 
